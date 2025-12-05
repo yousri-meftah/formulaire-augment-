@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 12 80% 65%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 180 70% 45%;
+    --secondary-foreground: 220 20% 8%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 280 70% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 12 80% 65%;
+
+    --radius: 0.75rem;
+
+    /* Custom Nexus theme colors */
+    --axolotl: 12 80% 65%;
+    --axolotl-glow: 12 100% 75%;
+    --cyber-teal: 180 70% 45%;
+    --cyber-teal-glow: 180 90% 55%;
+    --nexus-purple: 280 70% 60%;
+    --nexus-dark: 220 20% 6%;
+
+    /* Gradients */
+    --gradient-axolotl: linear-gradient(135deg, hsl(var(--axolotl)), hsl(var(--nexus-purple)));
+    --gradient-cyber: linear-gradient(135deg, hsl(var(--cyber-teal)), hsl(var(--axolotl)));
+    --gradient-dark: linear-gradient(180deg, hsl(var(--background)), hsl(var(--nexus-dark)));
+
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(var(--axolotl) / 0.3);
+    --shadow-cyber: 0 0 40px hsl(var(--cyber-teal) / 0.2);
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 12 80% 65%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 12 80% 65%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 40% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: var(--gradient-dark);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .glow-axolotl {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-cyber {
+    box-shadow: var(--shadow-cyber);
+  }
+
+  .text-gradient-axolotl {
+    background: var(--gradient-axolotl);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-cyber {
+    background: var(--gradient-cyber);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--axolotl) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--axolotl) / 0.6);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
